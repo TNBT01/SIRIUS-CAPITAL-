@@ -1,0 +1,20 @@
+<!doctype html>
+<html xmlns:ix="http://www.xbrl.org/2013/inlineXBRL" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xbrldi="http://xbrl.org/2006/xbrldi">
+<body>
+  <p>ISIN | INE002A01018</p>
+  <p>Nature of report standalone or consolidated | Standalone</p>
+  <p>Whether results are audited or unaudited | Unaudited</p>
+  <xbrli:context id="q1">
+    <xbrli:entity><xbrli:identifier scheme="https://www.nseindia.com">INE002A01018</xbrli:identifier>
+      <xbrli:segment><xbrldi:explicitMember dimension="in-gaap:BusinessSegmentsAxis">in-gaap:OilToChemicalsMember</xbrldi:explicitMember></xbrli:segment>
+    </xbrli:entity>
+    <xbrli:period><xbrli:startDate>2026-04-01</xbrli:startDate><xbrli:endDate>2026-06-30</xbrli:endDate></xbrli:period>
+  </xbrli:context>
+  <xbrli:unit id="inr"><xbrli:measure>iso4217:INR</xbrli:measure></xbrli:unit>
+  <table>
+    <tr><td>Revenue from operations</td><td><ix:nonFraction name="in-gaap:RevenueFromOperations" contextRef="q1" unitRef="inr" scale="0">1,66,013</ix:nonFraction></td></tr>
+    <tr><td>Net profit for the period</td><td><ix:nonFraction name="in-gaap:ProfitLoss" contextRef="q1" unitRef="inr" sign="-" scale="0">125</ix:nonFraction></td></tr>
+    <tr><td>Audit opinion</td><td><ix:nonNumeric name="in-gaap:AuditOpinion" contextRef="q1">Unmodified opinion</ix:nonNumeric></td></tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,96 @@
+{
+  "version": "1.0-research",
+  "approval_status": "implementation_baseline_approved_by_user_finalize_request",
+  "production_qualification_enabled": false,
+  "numeric_parameters_status": "frozen_uncalibrated_daily_research_profile",
+  "timeframes": {
+    "1D": "research_implementation_enabled",
+    "1W": "aggregation_only_detector_disabled_pending_separate_profile"
+  },
+  "requires_readiness_approved_series": true,
+  "closed_bars_only": true,
+  "no_lookahead": true,
+  "volume_confirmation_policy": {
+    "dry_up_required_for_volume_confirmed": true,
+    "dry_up_failure_effect": "price_geometry_retained_volume_confirmation_blocked",
+    "dry_up_unknown_effect": "volume_confirmation_blocked",
+    "breakout_volume_baseline": "20_completed_bars_before_breakout",
+    "breakout_volume_min_ratio": 1.5,
+    "missing_or_nonpositive_baseline": "unknown",
+    "production_requires_both_volume_checks": true,
+    "dry_up_window": "full_pre_breakout_flag",
+    "breakout_volume_baseline_bars": 20
+  },
+  "states": [
+    "DATA_BLOCKED",
+    "NO_PATTERN",
+    "FORMING",
+    "NEAR_PIVOT",
+    "BREAKOUT_ATTEMPT",
+    "BREAKOUT_PRICE_CONFIRMED",
+    "BREAKOUT_VOLUME_CONFIRMED",
+    "FAILED"
+  ],
+  "pattern": "BULL_FLAG",
+  "variants": [
+    "horizontal_rectangle",
+    "mild_descending_channel"
+  ],
+  "sources": [
+    "user description",
+    "https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/flag-pennant",
+    "https://www.cmcmarkets.com/en/technical-analysis/bull-flag-pattern"
+  ],
+  "daily_parameters": {
+    "swing_left_bars": 2,
+    "swing_right_bars": 2,
+    "pole_min_bars": 3,
+    "pole_max_bars": 20,
+    "pole_min_gain_fraction": 0.15,
+    "pole_min_directional_efficiency": 0.6,
+    "flag_min_bars": 3,
+    "flag_max_bars": 15,
+    "flag_max_pole_retracement_fraction": 0.382,
+    "flag_max_width_fraction": 0.1,
+    "boundary_min_slope_fraction_per_bar": -0.003,
+    "boundary_max_slope_fraction_per_bar": 0.001,
+    "boundary_max_slope_difference_fraction_per_bar": 0.002,
+    "boundary_min_touches_each": 2,
+    "boundary_touch_tolerance_fraction": 0.015,
+    "flag_min_close_containment_fraction": 0.9,
+    "near_pivot_max_fraction": 0.03,
+    "flag_to_pole_median_volume_max_ratio": 0.8,
+    "breakout_volume_min_ratio": 1.5,
+    "breakout_volume_baseline_bars": 20,
+    "breakout_buffer_fraction": 0,
+    "boundary_max_total_decline_fraction": 0.04,
+    "boundary_max_relative_width_change": 0.25
+  },
+  "pending_decisions": [
+    "held-out calibration and release review",
+    "weekly and extended-base profiles"
+  ],
+  "outcome_deduplication": {
+    "pooled_key": "ISIN + nonoverlapping research episode",
+    "anchor": "first qualifying signal",
+    "preserve_pattern_tags": true,
+    "separate_geometry_and_outcome_metrics": true
+  },
+  "containment_policy": "completed_pre_breakout_bars_only_exclude_evaluated_breakout_bar_do_not_discard_earlier_outliers",
+  "implementation_contract": {
+    "research_only": true,
+    "weekly_detector_enabled": false,
+    "extended_profile_enabled": false,
+    "swing_policy": "Completed bars only; confirmed symmetric extrema; earliest bar wins equal extrema within window; discard a bar that is simultaneously a high and low; collapse consecutive same-kind extrema to more extreme, earliest on ties; use contiguous alternating confirmed swings, never skip an adverse intervening swing.",
+    "selection_policy": "Enumerate permitted candidate windows from completed data; retain deterministic candidate evidence; representative per pattern/ISIN/as_of is most recent pivot-known time, then earliest base start, then chronological lexicographic swing indices. No later returns or arbitrary outlier removal.",
+    "breakout_policy": "Evaluate bar t only against geometry frozen at t-1; high strictly above upper boundary and close at or below is attempt; close strictly above is price confirmed, and both volume tests must pass for volume confirmed; record first recognition, never backdate. After confirmation, close below frozen final support is failed. Retain original signal record.",
+    "weekly_data_policy": "May aggregate complete exchange weeks; no weekly detection until a separate calibrated profile is approved.",
+    "research_validation": "Label source charts without viewing future outcomes; acquire authorized point-in-time OHLCV and independent negative/ambiguous examples; chronological held-out split; report confusion matrix, misses/out-of-profile and outcome performance separately. Explicit release review required before production qualification.",
+    "pole": "P0 preceding confirmed swing low and P1 subsequent confirmed swing high, 3–20 completed bars inclusive; flag starts immediately after P1. Gain uses high/low; efficiency uses close at P1 minus close at P0 divided by sum of absolute consecutive close changes across same endpoints; denominator zero or net close change nonpositive rejects.",
+    "boundary_fit": "For each contiguous pre-breakout flag window, OLS-fit highs and lows separately against zero-based bar index; shift upper intercept upward by maximum positive high residual (or zero) and lower intercept downward by maximum positive predicted-low minus actual-low residual (or zero). Normalize by median flag close. Touch is a bar high/low within 1.5% of median flag close from corresponding boundary. Require two touches each on four distinct bars in total (choose disjoint touch pairs). Three-bar flags remain FORMING. Freeze fits before testing next bar. Do not remove earlier outliers.",
+    "channel_shape": "Check both slope bounds, difference and total decline; require positive width at every flag bar and projected breakout bar, width fraction <=0.10; reject wedge/pennant if absolute change of fitted width from first to last flag bar divided by first width exceeds 0.25. This extra 25% width-change bound is an engineering research choice, not sourced from the workshop.",
+    "containment": "At least 90% of pre-breakout closes within fitted channel plus touch tolerance. Envelope fit makes close containment generally redundant with valid OHLC; retain as invariant and do not present as independent strength evidence.",
+    "support": "Before breakout, projected lower boundary; after breakout use frozen lower-boundary value evaluated at breakout index. No future fit changes to original signal.",
+    "dry_up": "Median volume of all pre-breakout flag bars divided by median volume of pole bars, inclusive of P0 and P1; missing volume or nonpositive denominator unknown."
+  }
+}

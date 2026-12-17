@@ -1,0 +1,61 @@
+# Confidential environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.pfx
+
+# Python dependencies and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+
+# Temporary testing directories
+.pytest_cache/
+.pytest-*/
+.pytest_*/
+.coverage
+htmlcov/
+
+# Frontend dependencies
+node_modules/
+dist/
+build/
+.vite/
+
+# Collected data and database backups
+/data/
+*.dump
+*.backup
+*.db
+*.sqlite
+*.sqlite3
+*.7z
+*.zip
+
+# Local configuration
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+backups/
+Thumbs.db
+.DS_Store
+
+# Generated acceptance builds
+frontend/.acceptance-build-*/
+frontend/.acceptance-structured-*/
+
+# Large original research document
+VCP_WORKSHOP_ORIGINAL_46P.pdf
+
